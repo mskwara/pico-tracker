@@ -43,11 +43,11 @@ def get_current_location(device, parser):
     if device.uart_any():
         sentence = parser.update(chr(device.uart_receive_byte()[0]))  # type: ignore
 
-        current_time = time.time()
-        if current_time - last_print_time >= LOCATION_DATA_INTERVAL:
-            # Display only when we receive a GGA sentence (contains all data: time, position, altitude, satellites)
-            # and enough time has passed since the last print
-            if sentence and ("GGA" in sentence):
+        # Display only when we receive a GGA sentence (contains all data: time, position, altitude, satellites)
+        # and enough time has passed since the last print
+        if sentence and ("GGA" in sentence):
+            current_time = time.time()
+            if current_time - last_print_time >= LOCATION_DATA_INTERVAL:
                 latitude = parser.latitude[0]
                 longitude = parser.longitude[0]
                 utc_time = parser.timestamp
@@ -78,12 +78,9 @@ def get_current_location(device, parser):
                     last_print_time = current_time
 
                 datetime = f"{utc_date[0]:02d}-{utc_date[1]:02d}-{utc_date[2]:02d}-{int(utc_time[0]):02d}-{int(utc_time[1]):02d}"
-                location_data = f"{latitude},{longitude};{int(utc_time[0]):02d}:{int(utc_time[1]):02d}:{int(utc_time[2]):02d};{altitude}m;{satellites} satellites;{speed:.2f}m/s"
+                location_data = f"{latitude};{longitude};{int(utc_time[0]):02d}:{int(utc_time[1]):02d}:{int(utc_time[2]):02d};{altitude};{satellites};{speed:.2f}"
 
                 return (status, datetime, location_data)
-            else:
-                last_print_time = current_time
-                return ("invalid", None, None)
     return (None, None, None)
 
 

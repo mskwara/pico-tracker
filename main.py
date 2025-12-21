@@ -7,9 +7,7 @@ from helpers import (
     error_blink,
     get_current_location,
     initialize_gps_device,
-    list_files,
     read_file_and_print,
-    remove_all_files,
 )
 from server import start_wifi_server, stop_wifi_server, handle_wifi_server
 
